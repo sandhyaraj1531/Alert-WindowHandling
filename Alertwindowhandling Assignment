@@ -1,0 +1,62 @@
+Write a program to handle prompt alert in the given website https://www.tutorialspoint.com/selenium/practice/alerts.php
+package selepractice;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Alerthandle {
+
+	public static void main(String[] args) throws InterruptedException {
+String website= "https://www.tutorialspoint.com/selenium/practice/alerts.php";
+		WebDriver driver=new ChromeDriver();
+		driver.get(website);
+		
+		driver.findElement(By.xpath("//button[@onclick='showAlert()']")).click();
+		Alert popup = driver.switchTo().alert();
+		String alertmsg=popup.getText();
+		System.out.println(alertmsg);
+		Thread.sleep(2000);
+		popup.accept(); 
+		driver.close();
+
+	}
+
+}
+Write a program to handle the child window (After clicking the button1) in https://www.hyrtutorials.com/p/window-handles-practice.html
+    Print the Title of the child window page.
+package selepractice;
+
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class WindowHandle {
+
+	public static void main(String[] args) throws InterruptedException {
+String url= "https://www.hyrtutorials.com/p/window-handles-practice.html";
+		WebDriver driver= new ChromeDriver();
+		driver.get(url);
+        String parentHandle = driver.getWindowHandle();
+        WebElement button1 = driver.findElement(By.id("newWindowBtn"));
+        button1.click();
+        Thread.sleep(2000);
+        // WebElement clickButton = browser.findElement(By.xpath("//button[text()='Open New Window']"));
+        //clickButton.click();
+        
+		Set<String>handles = driver.getWindowHandles();
+		for(String handle:handles) {
+			
+			if(!handle.equals(parentHandle)) {
+				driver.switchTo().window(handle);
+				System.out.println("Child Window:  "+driver.getCurrentUrl());
+		}
+		
+
+	}
+
+	}}
